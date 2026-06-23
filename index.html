@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!--
+      viewport-fit=cover is required for iPhone notch/Dynamic Island support.
+      All safe-area-inset-* CSS values depend on this being set.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- ── PWA / theme ──────────────────────────────────────────── -->
+    <meta name="theme-color" content="#1a3a2a" />
+    <meta name="application-name" content="Great Trail Golf Club" />
+    <meta name="description" content="Golf, dining, lodging, and events at Great Trail Golf Course in Minerva, Ohio." />
+
+    <!-- ── iOS PWA ───────────────────────────────────────────────
+         These three meta tags make the app run full-screen on iOS
+         when saved to the home screen from Safari.              -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!--
+      black-translucent = the status bar overlaps the app content
+      at the top. The app uses env(safe-area-inset-top) in CSS
+      to push content below the status bar. This gives a true
+      full-bleed feel like a native app.
+    -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Great Trail" />
+
+    <!-- ── Icons ─────────────────────────────────────────────────
+         iOS uses apple-touch-icon for the home screen icon.
+         This must be a local file — remote URLs are ignored.   -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+
+    <!--
+      Inline style prevents a white flash (FOUC) while the JS bundle loads.
+      The html element shows the brand dark green, body shows cream.
+    -->
+    <style>
+      html { background: #1a3a2a; }
+      body { background: #f5f0e8; margin: 0; }
+    </style>
+
+    <title>Great Trail Golf Course</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

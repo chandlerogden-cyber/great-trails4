@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #1a3a2a;
+  }
+
+  body {
+    @apply bg-cream-100 text-turf-900 font-sans;
+    overscroll-behavior: none;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    @apply flex flex-col min-h-dvh max-w-md mx-auto bg-cream-100 relative;
+    box-shadow: 0 0 80px rgba(0,0,0,0.35);
+  }
+}
+
+@layer components {
+
+  /* ── App header — safe-area-aware ─────────────────────────────── */
+  .app-header {
+    @apply sticky top-0 z-40 w-full flex-shrink-0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  /* The content row inside the header — handles safe-area + fixed height */
+  .app-header-row {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+    /* Push content down by the notch height */
+    padding-top: env(safe-area-inset-top);
+    /* But we want the 52px to be the CONTENT height not total height,
+       so we set the box height via min-height instead */
+    height: auto;
+    min-height: calc(52px + env(safe-area-inset-top));
+    /* Vertically align children to the bottom 52px, not the inset */
+    align-items: flex-end;
+    padding-bottom: 10px;
+  }
+
+  /* ── Page scroll ────────────────────────────────────────────────── */
+  .page-scroll {
+    @apply flex-1 overflow-y-auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    /* Reserve space for fixed bottom nav + safe area */
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* ── Standard page content padding ─────────────────────────────── */
+  .page-content {
+    @apply px-4 pt-4 space-y-4;
+    padding-bottom: 8px;
+  }
+
+  /* ── Cards ──────────────────────────────────────────────────────── */
+  .gt-card {
+    @apply bg-white rounded-2xl overflow-hidden;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 4px 16px rgba(26,58,42,0.08);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply bg-turf-700 text-white font-semibold rounded-2xl
+           active:opacity-75 transition-opacity duration-75
+           disabled:opacity-40 disabled:cursor-not-allowed
+           flex items-center justify-center gap-2 select-none
+           px-5 py-3.5;
+    min-height: 52px;
+    font-size: 15px;
+  }
+
+  .btn-outline {
+    @apply border-2 border-turf-700 text-turf-700 font-semibold rounded-2xl
+           active:opacity-70 transition-opacity duration-75
+           flex items-center justify-center gap-2 select-none
+           px-5 py-3.5;
+    min-height: 52px;
+    font-size: 15px;
+  }
+
+  .btn-gold {
+    @apply bg-gold-500 text-turf-900 font-semibold rounded-2xl
+           active:opacity-75 transition-opacity duration-75
+           flex items-center justify-center gap-2 select-none
+           px-5 py-3.5;
+    min-height: 52px;
+    font-size: 15px;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────────────────── */
+  .gt-input {
+    @apply w-full bg-white border border-cream-300 rounded-xl px-4
+           text-turf-900 placeholder-turf-300
+           focus:outline-none focus:ring-2 focus:ring-turf-500 focus:border-transparent
+           transition-shadow duration-150;
+    min-height: 50px;
+    font-size: 16px; /* prevents iOS zoom */
+    line-height: 1.5;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  /* ── Section label (overline style) ──────────────────────────────── */
+  .section-label {
+    @apply text-[11px] font-semibold text-turf-400 uppercase tracking-widest;
+  }
+
+  /* ── Hero gradient overlay ───────────────────────────────────────── */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(15, 36, 25, 0.82) 100%
+    );
+  }
+
+  /* ── Skeleton shimmer for image placeholders ─────────────────────── */
+  .img-bg {
+    @apply bg-turf-100;
+  }
+
+  /* ── List row ────────────────────────────────────────────────────── */
+  .list-row {
+    @apply flex items-center gap-3 px-4 active:bg-cream-50 transition-colors duration-100;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  /* ── Icon container (consistent sizing) ──────────────────────────── */
+  .icon-box {
+    @apply flex items-center justify-center flex-shrink-0 rounded-xl;
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon-box-lg {
+    @apply flex items-center justify-center flex-shrink-0 rounded-xl;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* ── Bottom nav ──────────────────────────────────────────────────── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 28rem; /* max-w-md */
+    z-index: 50;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
+    /* Safe area for home indicator on iPhone */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav-row {
+    display: flex;
+    align-items: stretch;
+    height: 56px;
+  }
+
+  /* ── No text select on interactive chrome ─────────────────────────── */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@layer utilities {
+  /* Scale on press — smoother than scale-95 which causes layout shift */
+  .press {
+    @apply transition-opacity duration-75 active:opacity-70;
+  }
+
+  /* Full-bleed edge-to-edge */
+  .edge-to-edge {
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+}
